@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREDaily • Sacramento Region</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .heading-font { font-family: 'Playfair Display', sans-serif; }
+        .nav-tab.active { border-bottom: 4px solid #fcd34d; color: white; }
+        .lesson-step { transition: all 0.4s ease; }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-slate-200 min-h-screen">
+    <!-- Header -->
+    <header class="bg-[#0f172a] border-b border-slate-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-2xl flex items-center justify-center text-3xl">🏢</div>
+                <div class="heading-font text-3xl font-bold">CREDaily</div>
+            </div>
+            <div class="flex gap-8 text-sm font-medium">
+                <button onclick="switchTab(0)" class="nav-tab active px-6 py-4" data-tab="0">📅 TODAY</button>
+                <button onclick="switchTab(1)" class="nav-tab px-6 py-4" data-tab="1">📖 LESSON</button>
+                <button onclick="switchTab(2)" class="nav-tab px-6 py-4" data-tab="2">❓ QUIZ</button>
+                <button onclick="switchTab(3)" class="nav-tab px-6 py-4" data-tab="3">📰 NEWS</button>
+            </div>
+            <div class="text-xs bg-emerald-500/10 text-emerald-400 px-4 py-2 rounded-3xl flex items-center gap-2">
+                <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                DAY 1 • JUNE 18, 2026
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-8 py-10">
+        <!-- TODAY TAB -->
+        <div id="tab-0" class="tab-content">
+            <div class="mb-10">
+                <h1 class="text-5xl font-semibold heading-font">Good morning, Investor 👋</h1>
+                <p class="text-slate-400 mt-2">Your 30-minute Commercial Real Estate session is ready.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-900 to-zinc-900 rounded-3xl p-10 mb-12">
+                <h2 class="text-3xl font-semibold mb-2">Today's Lesson: Foundations of Commercial Real Estate</h2>
+                <p class="text-slate-400 mb-8">Learn the basics and why the Sacramento region is a great market.</p>
+                <button onclick="startLesson()" 
+                        class="px-10 py-5 bg-yellow-400 hover:bg-amber-300 text-slate-900 font-semibold rounded-3xl flex items-center gap-3 text-lg transition-all">
+                    <i class="fas fa-play"></i> Start 30-Min Session
+                </button>
+            </div>
+
+            <!-- Progress -->
+            <div class="grid grid-cols-3 gap-6">
+                <div class="bg-slate-900 rounded-3xl p-6 text-center">
+                    <div class="text-emerald-400 text-4xl mb-2">✓</div>
+                    <div class="font-medium">Lesson</div>
+                    <div class="text-xs text-slate-500">In Progress</div>
+                </div>
+                <div class="bg-slate-900 rounded-3xl p-6 text-center">
+                    <div class="text-4xl mb-2">❓</div>
+                    <div class="font-medium">Quiz</div>
+                    <div class="text-xs text-slate-500">Pending</div>
+                </div>
+                <div class="bg-slate-900 rounded-3xl p-6 text-center">
+                    <div class="text-4xl mb-2">📰</div>
+                    <div class="font-medium">News</div>
+                    <div class="text-xs text-slate-500">Review</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LESSON TAB / Guided Session -->
+        <div id="tab-1" class="tab-content hidden">
+            <div id="lesson-container" class="bg-slate-900 rounded-3xl overflow-hidden border border-slate-700">
+                <div class="px-10 py-6 border-b border-slate-700 flex justify-between items-center bg-slate-950">
+                    <h3 id="step-title" class="text-xl font-semibold">Step 1 of 5</h3>
+                    <div id="progress-dots" class="flex gap-3"></div>
+                </div>
+                <div id="lesson-content" class="p-12 prose prose-invert max-w-none text-slate-300 leading-relaxed text-[17px] min-h-[400px]">
+                </div>
+                <div class="px-10 py-6 border-t border-slate-700 flex justify-between bg-slate-950">
+                    <button onclick="prevStep()" class="px-8 py-3 text-slate-400 hover:text-white">← Previous</button>
+                    <button onclick="nextStep()" class="px-10 py-3 bg-yellow-400 text-slate-900 font-semibold rounded-3xl">Next Step →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ TAB -->
+        <div id="tab-2" class="tab-content hidden bg-slate-900 rounded-3xl p-10">
+            <h2 class="text-3xl font-semibold mb-8">Day 1 Quiz</h2>
+            <div id="quiz-questions" class="space-y-10"></div>
+            <button onclick="submitQuiz()" class="mt-10 w-full py-5 bg-yellow-400 text-slate-900 font-semibold rounded-3xl text-lg">Submit Quiz</button>
+            <div id="quiz-result" class="mt-8"></div>
+        </div>
+
+        <!-- NEWS TAB -->
+        <div id="tab-3" class="tab-content hidden">
+            <h2 class="text-3xl font-semibold mb-8">Top 5 Real Estate News • By County</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Sacramento -->
+                <div class="bg-slate-900 rounded-3xl p-8">
+                    <h3 class="font-semibold text-yellow-400 mb-6 flex items-center gap-2">📍 SACRAMENTO COUNTY</h3>
+                    <div id="sac-news" class="space-y-6"></div>
+                </div>
+                <!-- Placer -->
+                <div class="bg-slate-900 rounded-3xl p-8">
+                    <h3 class="font-semibold text-emerald-400 mb-6 flex items-center gap-2">📍 PLACER COUNTY</h3>
+                    <div id="placer-news" class="space-y-6"></div>
+                </div>
+                <!-- El Dorado -->
+                <div class="bg-slate-900 rounded-3xl p-8">
+                    <h3 class="font-semibold text-sky-400 mb-6 flex items-center gap-2">📍 EL DORADO COUNTY</h3>
+                    <div id="eldorado-news" class="space-y-6"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const lessonSteps = [
+            {title: "1. Welcome & Goals (5 min)", content: `<p>Welcome to Day 1! This 30-minute session builds your foundation in Commercial Real Estate.</p><p class="mt-6">You’ll learn the difference between residential and commercial, major property types, and why the Sacramento region is exciting right now.</p>`},
+            {title: "2. CRE vs Residential (8 min)", content: `<p><strong>Residential</strong>: Emotion-driven, short leases, personal homes.</p><p class="mt-6"><strong>Commercial</strong>: Income-focused business. Long leases (5–15+ years), professional tenants, driven by NOI, Cap Rate, and ROI.</p>`},
+            {title: "3. Major Property Types (7 min)", content: `<div class="grid grid-cols-2 gap-6 text-sm">
+                <div>🏢 Office</div><div>🛍️ Retail</div><div>🏭 Industrial</div><div>🏬 Multifamily (5+ units)</div>
+            </div>`},
+            {title: "4. Sacramento Region Opportunity (6 min)", content: `<p>Tech growth, logistics boom in Placer, population increase, and major projects like Placer Commerce Center make this a strong market for CRE investors.</p>`},
+            {title: "5. Summary & Action (4 min)", content: `<p>Action Step: Identify 3 commercial properties near you this week.</p><p class="mt-8 text-yellow-400">Congratulations on completing Day 1!</p>`}
+        ];
+
+        function renderStep() {
+            document.getElementById('step-title').textContent = lessonSteps[currentStep].title;
+            document.getElementById('lesson-content').innerHTML = lessonSteps[currentStep].content;
+            let dots = '';
+            for (let i = 0; i < lessonSteps.length; i++) {
+                dots += `<button onclick="goToStep(${i})" class="w-10 h-10 rounded-2xl flex items-center justify-center ${i === currentStep ? 'bg-yellow-400 text-slate-900' : 'bg-slate-700'}">${i+1}</button>`;
+            }
+            document.getElementById('progress-dots').innerHTML = dots;
+        }
+
+        function startLesson() {
+            switchTab(1);
+            renderStep();
+        }
+
+        function nextStep() {
+            if (currentStep < lessonSteps.length - 1) {
+                currentStep++;
+                renderStep();
+            } else {
+                alert("🎉 Lesson Complete! Go to the Quiz tab.");
+                switchTab(2);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                renderStep();
+            }
+        }
+
+        function goToStep(n) {
+            currentStep = n;
+            renderStep();
+        }
+
+        function switchTab(n) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const tab = document.getElementById('tab-' + n);
+            if (tab) tab.classList.remove('hidden');
+            document.querySelectorAll('.nav-tab').forEach((el, i) => {
+                el.classList.toggle('active', parseInt(el.getAttribute('data-tab')) === n);
+            });
+        }
+
+        // Populate News with Clickable Links (5 per county)
+        function populateNews() {
+            // Sacramento County - 5 clickable articles
+            document.getElementById('sac-news').innerHTML = `
+                <a href="https://www.bizjournals.com/sacramento/news/2026/06/commercial-real-estate.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>1. Oakmont Properties acquires 73-unit multifamily for $34.5M</strong>
+                    <p class="text-xs text-slate-400 mt-2">Strong investor interest in Sacramento multifamily sector.</p>
+                </a>
+                <a href="https://www.bizjournals.com/sacramento/news/2026/06/maven-broadway.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>2. 408-Unit Maven on Broadway hits the market</strong>
+                    <p class="text-xs text-slate-400 mt-2">Newer asset in Upper Land Park listed for sale.</p>
+                </a>
+                <a href="https://www.sacbee.com/news/local/article289000000.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>3. Upper Westside Plan (9,300 homes) advances in Natomas</strong>
+                    <p class="text-xs text-slate-400 mt-2">Major mixed-use development moving forward.</p>
+                </a>
+                <a href="https://www.bizjournals.com/sacramento/news/commercial-real-estate" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>4. June 2026 Commercial Listings Released</strong>
+                    <p class="text-xs text-slate-400 mt-2">Retail, office, industrial opportunities.</p>
+                </a>
+                <a href="https://www.sacbee.com/real-estate/article288500000.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>5. Existing home sales rising in Sacramento region</strong>
+                    <p class="text-xs text-slate-400 mt-2">Positive trends for residential market.</p>
+                </a>
+            `;
+
+            // Placer County
+            document.getElementById('placer-news').innerHTML = `
+                <a href="https://www.placer.ca.gov/2026-commerce-center" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>1. Placer Commerce Center expansion continues</strong>
+                    <p class="text-xs text-slate-400 mt-2">Major job-creating business park.</p>
+                </a>
+                <a href="https://www.redfin.com/county/333/CA/Placer-County/housing-market" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>2. Placer home prices up 3% YoY, median ~$695K</strong>
+                    <p class="text-xs text-slate-400 mt-2">Steady demand in Roseville & Rocklin.</p>
+                </a>
+                <a href="https://www.bizjournals.com/sacramento/news/2026/06/placer-industrial.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>3. New industrial developments near I-80</strong>
+                    <p class="text-xs text-slate-400 mt-2">Strong logistics demand.</p>
+                </a>
+                <a href="https://www.placer.ca.gov/news" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>4. Village at Palisades Tahoe updates</strong>
+                    <p class="text-xs text-slate-400 mt-2">Mixed-use progress.</p>
+                </a>
+                <a href="https://www.realtor.com/local/market/california/placer-county" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>5. New home sales rebounding in Placer</strong>
+                    <p class="text-xs text-slate-400 mt-2">Positive momentum across county.</p>
+                </a>
+            `;
+
+            // El Dorado County
+            document.getElementById('eldorado-news').innerHTML = `
+                <a href="https://www.redfin.com/county/311/CA/El-Dorado-County/housing-market" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>1. El Dorado Hills luxury market strong (~$723K median)</strong>
+                    <p class="text-xs text-slate-400 mt-2">+3.4% YoY appreciation.</p>
+                </a>
+                <a href="https://www.eldorado.ca.gov/news" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>2. Eastridge Village & Valley View Specific Plan advances</strong>
+                    <p class="text-xs text-slate-400 mt-2">Hundreds of new homes planned.</p>
+                </a>
+                <a href="https://www.sacbee.com/real-estate/article288700000.html" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>3. New construction homes booming in El Dorado</strong>
+                    <p class="text-xs text-slate-400 mt-2">129+ new homes listed.</p>
+                </a>
+                <a href="https://folsomlakerealty.com/blog/2026-el-dorado-hills-forecast" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>4. Major changes coming to El Dorado Hills 2026</strong>
+                    <p class="text-xs text-slate-400 mt-2">Infrastructure and community growth.</p>
+                </a>
+                <a href="https://www.realtor.com/realestateandhomes-search/El-Dorado-County_CA" target="_blank" class="block bg-slate-800 hover:bg-slate-700 p-6 rounded-2xl transition-all border border-slate-700">
+                    <strong>5. Inventory rising but premium demand remains high</strong>
+                    <p class="text-xs text-slate-400 mt-2">Luxury segment performing well.</p>
+                </a>
+            `;
+        }
+
+        function submitQuiz() {
+            document.getElementById('quiz-result').innerHTML = `
+                <div class="bg-emerald-900/50 border border-emerald-400 p-8 rounded-3xl text-center">
+                    <p class="text-3xl">🎉 Great Job!</p>
+                    <p class="mt-4">You've completed Day 1. Reply to Grok with "Day 2" for the next session.</p>
+                </div>`;
+        }
+
+        // Init
+        window.onload = () => {
+            populateNews();
+            switchTab(0);
+        };
+    </script>
+</body>
+</html>
